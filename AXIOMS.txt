@@ -1,0 +1,45 @@
+HexagonRank.T_apply (k s : I) : T k s = A k * B s
+HexagonRank.M_apply (t k : I) : M t k = A k * B (k - t)
+HexagonRank.residue (k t : I) : ↑(k - t) = (↑k + 6 - ↑t) % 6
+HexagonRank.reindex : Equiv.Perm (I × I)
+HexagonRank.entries_permuted (p : I × I) : M p.1 p.2 = T (reindex p).1 (reindex p).2
+HexagonRank.reverse_entries (p : I × I) : T p.1 p.2 = M ((Equiv.symm reindex) p).1 ((Equiv.symm reindex) p).2
+HexagonRank.transport : Mat ≃ₗ[ℚ] Mat
+HexagonRank.transport_T : transport T = M
+HexagonRank.rank_T : Matrix.rank T = 1
+HexagonRank.minor_entries : Matrix.submatrix M rows cols = !![1, 0, -1, -2; 0, 2, -1, -2; 1, 0, 0, -2; 1, 2, -1, 0]
+HexagonRank.minor_det : (Matrix.submatrix M rows cols).det = 8
+HexagonRank.zero_columns (t : I) : M t 0 = 0 ∧ M t 3 = 0
+HexagonRank.rank_M_lower : 4 ≤ Matrix.rank M
+HexagonRank.rank_M_upper : Matrix.rank M ≤ 4
+HexagonRank.rank_M : Matrix.rank M = 4
+HexagonRank.two_maps_rank_le (L X R : Mat) : (L * X * Matrix.transpose R).rank ≤ Matrix.rank X
+HexagonRank.no_two_maps : ¬∃ L R, M = L * T * Matrix.transpose R
+HexagonRank.no_uniform_two_maps : ¬∃ L R, ∀ (X : Mat), transport X = L * X * Matrix.transpose R
+HexagonRank.hexagon :
+  (∀ (p : I × I), M p.1 p.2 = T (reindex p).1 (reindex p).2) ∧
+    Matrix.rank T = 1 ∧
+      (Matrix.submatrix M rows cols).det = 8 ∧
+        (∀ (t : I), M t 0 = 0 ∧ M t 3 = 0) ∧ Matrix.rank M = 4 ∧ ¬∃ L R, M = L * T * Matrix.transpose R
+'HexagonRank.T_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.M_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.residue' does not depend on any axioms
+'HexagonRank.reindex' depends on axioms: [propext, Quot.sound]
+'HexagonRank.entries_permuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.reverse_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.transport_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.rank_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.minor_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.minor_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.zero_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.rank_M_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.rank_M_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.rank_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.two_maps_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.no_two_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.no_uniform_two_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HexagonRank.hexagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HexagonRank: 52 module constants, 42 theorem constants (including auxiliaries). Allowed: [propext,
+ Classical.choice,
+ Quot.sound]
